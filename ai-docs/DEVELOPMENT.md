@@ -56,8 +56,10 @@ repository over `/etc/yum.repos.d`, so the `dnf install -y gpgme-devel` in the
 builder stage and the `dnf --installroot` in the runtime tools stage both work
 unchanged without network access.
 
-**Regenerating the lockfile** (required whenever the builder image version
-changes, packages are added/removed, or dependencies drift):
+**Regenerating the lockfiles** (required whenever the builder image or the
+runtime base image (`ubi9/ubi-micro`) changes, packages are added/removed, or
+dependencies drift). Both images are referenced by mutable tags, so an update
+of the image behind a tag can also require regenerating the lockfiles:
 
 ```bash
 make rpm-lockfile
